@@ -10,10 +10,10 @@ Instructor: Hugo Alatrista-Salas. Team leader: Maya Bourrey. Status evaluates av
 |2 points: frequent patterns|PASS|Full weighted population of 12,139,599 baskets; 89 frequent sets and 12 positive singleton-to-singleton rules. Numerical support/confidence/lift reconciliation test.|
 |4 combined points: one temporal and one spatial query|PASS|Lab 7 Prophet trained on earlier days for each of seven daily origins. Weekly baseline, aligned hourly targets, MAE and RMSE. Lab 8 OPTICS on radians with Haversine distances, fixed reservoir, six sensitivity combinations.|
 |2 points: functioning dashboard, dataset and names|PASS|Live Dash server, real HTTP layout/callback checks and headless Edge test selecting Sunday and opening the map. HTML evidence and browser screenshot in outputs.|
-|1 point: public GitHub repository|NOT YET VERIFIED|Local repository prepared. Verify remote visibility and committed deliverables after publication.|
+|1 point: public GitHub repository|PASS|Verified public visibility and matching remote main commit. The submitted notebook, slides, dashboard, source, compact outputs and study materials are tracked.|
 |8 points: five-minute slides, participation, selected demo and Q&A|NOT YET VERIFIED|Six rendered slides; synchronized script with four 75-second slots; separate demo and backup. Exact duration, delivery and answers require the team.|
 |+1: external dataset|PASS|31 Central Park dates, one row/date, zero missing PRCP/TMAX/TMIN in the join. Daily scatterplots and correlations.|
-|−2 risk: modular code, GitHub and informative README|NOT YET VERIFIED|Modules, notebook functions, documentation and tests exist. Remote verification is recorded separately.|
+|−2 risk: modular code, GitHub and informative README|PASS|Verified modules, notebook functions, documentation and tests in the published repository.|
 |−2 risk: function names, inputs, outputs, key comments, reasons for removing fields|PASS|Analytical and presentation functions have purpose/input/output docstrings, typed parameters where applicable, and explanatory comments or adjoining notebook text. Per-query eligibility preserves unrelated usable fields.|
 |−2 risk: broken dashboard or missing evidence|PASS|Monday/Sunday callback compared with saved group data; a real browser displayed the Sunday chart and geographic canvas.|
 |−2 per unexplained indicator|PASS|Notebook Markdown defines populations, denominators, units, rule probabilities, error metrics, cluster sensitivity, weather correlation and outlier diagnostic. Dictionary covers raw fields.|
@@ -32,5 +32,6 @@ Raw recorded mileage has mean 6.13 miles, exact median 1.70 miles and maximum 19
 - **Spatial interpretation:** the 250 m/20-point cut gives 8 groups with 6.175% noise. The largest has 7,118 sampled pickups, median coordinates approximately 40.7539°, −73.9831°. The next two have 111 near 40.7740°, −73.8730° and 109 near 40.6451°, −73.7819°. At 150 and 400 m the 20-point cut yields 31 and 3 clusters respectively. A large connected high-density region should not be described as one taxi stand.
 - **Weather:** daily maximum temperature versus pickups/hour r ≈ −0.23; precipitation versus pickup count r ≈ −0.21; precipitation versus mean minutes r ≈ −0.15. Nine days had measurable precipitation and 22 had none. One station, weekday composition and one month limit inference.
 - **Visual evidence:** six rendered PDF pages checked for text placement, chart visibility and labels. A real browser screenshot shows the Sunday selection and resulting plot. The HTML evidence contains interactive charts; callback-driven changes require the live app. Map background tiles require network access.
+
 
 
