@@ -1,0 +1,73 @@
+"""Regression checks against independent recomputations of saved results and the actual Dash callback."""
+import json
+import unittest
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from dashboard import create_app
+
+OUT=Path('outputs')
+
+
+class ProjectTests(unittest.TestCase):
+    def test_populations(self):
+        """Read output tables; assert that full-file counts and weighted aggregations reconcile."""
+        ledger=json.loads((OUT/'audit.json').read_text())
+        hourly=pd.read_csv(OUT/'hourly.csv')
+        groups=pd.read_csv(OUT/'weekday.csv')
+        self.assertEqual(len(hourly),743)
+        self.assertEqual(hourly.trips.sum(),ledger['eligible_pickups'])
+        self.assertEqual(groups.trips.sum(),hourly.trips.sum())
+        self.assertAlmostEqual(groups.fare_sum.sum()/groups.fares.sum(),np.average(groups.mean_fare,weights=groups.fares))
+
+    def test_rules(self):
+        """Recompute rule metrics from saved singleton and pair supports; assert numeric agreement."""
+        sets=pd.read_csv(OUT/'itemsets.csv').set_index('itemset').support
+        for row in pd.read_csv(OUT/'rules.csv').itertuples():
+            joint=sets[' + '.join(sorted([row.antecedent,row.consequent]))]
+            self.assertAlmostEqual(joint/sets[row.antecedent],row.confidence)
+            self.assertAlmostEqual(row.confidence/sets[row.consequent],row.lift)
+
+    def test_forecast(self):
+        """Recompute lag alignment and forecast scores from historical counts; assert consistency."""
+        series=pd.read_csv(OUT/'hourly.csv',parse_dates=['local_hour']).set_index('local_hour').trips
+        pred=pd.read_csv(OUT/'forecast.csv',parse_dates=['ds'])
+        self.assertEqual(len(pred),168)
+        np.testing.assert_equal(pred.weekly_naive.values,series.loc[pred.ds-pd.Timedelta(days=7)].values)
+        for row in pd.read_csv(OUT/'scores.csv').itertuples():
+            errors=pred[row.model]-pred.y
+            self.assertAlmostEqual(np.mean(abs(errors)),row.MAE)
+            self.assertAlmostEqual(np.sqrt(np.mean(errors**2)),row.RMSE)
+        future=pd.read_csv(OUT/'next_day.csv',parse_dates=['ds'])
+        self.assertEqual(len(future),24)
+        self.assertEqual(future.ds.min(),series.index.max()+pd.Timedelta(hours=1))
+        self.assertTrue(future.prophet.ge(0).all())
+        np.testing.assert_equal(future.weekly_naive.values,series.loc[future.ds-pd.Timedelta(days=7)].values)
+
+    def test_map_and_weather(self):
+        """Check primary spatial extraction against label counts and validate weather join cardinality."""
+        points=pd.read_csv(OUT/'map.csv')
+        sensitivity=pd.read_csv(OUT/'sensitivity.csv').query('min_samples==20 and radius_m==250').iloc[0]
+        self.assertEqual(len(points),8000)
+        self.assertAlmostEqual((points.cluster<0).mean(),sensitivity.noise_share)
+        days=pd.read_csv(OUT/'daily_weather.csv')
+        self.assertEqual(days.date.nunique(),31)
+        self.assertFalse(days[['PRCP','TMAX','TMIN']].isna().any().any())
+
+    def test_callback(self):
+        """Request real Dash layout and POST two weekdays; compare returned data to the operations table."""
+        client=create_app().server.test_client()
+        for path in ['/','/_dash-layout','/_dash-dependencies']:
+            self.assertEqual(client.get(path).status_code,200)
+        groups=pd.read_csv(OUT/'weekday.csv')
+        for day in ['Monday','Sunday']:
+            response=client.post('/_dash-update-component',json={'output':'operations.figure',
+                'outputs':{'id':'operations','property':'figure'},'inputs':[{'id':'weekday','property':'value','value':day}],
+                'state':[],'changedPropIds':['weekday.value']})
+            self.assertEqual(response.status_code,200)
+            values=response.get_json()['response']['operations']['figure']['data'][0]['y']
+            np.testing.assert_allclose(values,groups[groups.weekday==day].trips_per_hour)
+
+
+if __name__=='__main__':
+    unittest.main()

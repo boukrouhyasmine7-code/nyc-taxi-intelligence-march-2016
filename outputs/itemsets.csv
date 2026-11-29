@@ -1,0 +1,90 @@
+itemset,size,support
+solo,1,0.7111368340914721
+card,1,0.667372620792499
+short (<2 mi),1,0.5673689056780211
+card + solo,2,0.4810039441994748
+short (<2 mi) + solo,2,0.40744962004099144
+card + short (<2 mi),2,0.3603380968349943
+evening,1,0.3478848024551717
+cash,1,0.32829601702659206
+afternoon,1,0.29433393969603117
+group,1,0.28886316590852795
+medium (2–5 mi),1,0.2874394780255921
+card + short (<2 mi) + solo,3,0.2619917676028673
+morning,1,0.24591693679502924
+evening + solo,2,0.2416921679208679
+card + evening,2,0.24166333665551884
+cash + solo,2,0.22662585477493943
+afternoon + solo,2,0.20782366864012558
+cash + short (<2 mi),2,0.20459135429432224
+medium (2–5 mi) + solo,2,0.2032162676872605
+card + medium (2–5 mi),2,0.2018495009596281
+evening + short (<2 mi),2,0.1881748318045761
+card + group,2,0.1863686765930242
+afternoon + card,2,0.1850761297799046
+morning + solo,2,0.18400467758449024
+afternoon + short (<2 mi),2,0.18041790342498135
+card + evening + solo,3,0.1706072828270522
+card + morning,2,0.1668358238192217
+group + short (<2 mi),2,0.1599192856370297
+morning + short (<2 mi),2,0.14983633314411784
+long (5+ mi),1,0.14519161629638672
+card + medium (2–5 mi) + solo,3,0.14482463547601532
+cash + short (<2 mi) + solo,3,0.14343290911009499
+afternoon + card + solo,3,0.13291971176313155
+evening + short (<2 mi) + solo,3,0.1310094344961477
+afternoon + short (<2 mi) + solo,3,0.1292074804118324
+card + morning + solo,3,0.1262480745863187
+card + evening + short (<2 mi),3,0.12352211963508844
+morning + short (<2 mi) + solo,3,0.11317375475087768
+overnight,1,0.11186432105376792
+evening + medium (2–5 mi),2,0.10950040442027781
+afternoon + card + short (<2 mi),3,0.10875425127304453
+afternoon + cash,2,0.10799277636765432
+evening + group,2,0.1061926345343038
+card + long (5+ mi),2,0.10518502299787662
+cash + evening,2,0.1048386359384688
+cash + group,2,0.10167016225165262
+long (5+ mi) + solo,2,0.10047094636322007
+card + group + short (<2 mi),3,0.09834632923212702
+card + morning + short (<2 mi),3,0.09752068416757423
+card + evening + short (<2 mi) + solo,4,0.08741194828593597
+afternoon + group,2,0.08651027105590556
+cash + medium (2–5 mi),2,0.08458722565712426
+group + medium (2–5 mi),2,0.0842232103383316
+card + evening + medium (2–5 mi),3,0.08009745626688328
+afternoon + card + short (<2 mi) + solo,4,0.07902649832173204
+cash + morning,2,0.07826279929015777
+overnight + solo,2,0.07761631994598833
+evening + medium (2–5 mi) + solo,3,0.07585472963316169
+afternoon + medium (2–5 mi),2,0.07523419842780639
+card + morning + short (<2 mi) + solo,4,0.07435624521040604
+card + long (5+ mi) + solo,3,0.0741875411205922
+afternoon + cash + solo,3,0.07388753121087444
+card + overnight,2,0.07379733053785384
+card + evening + group,3,0.07105605382846665
+afternoon + cash + short (<2 mi),3,0.0708982232444416
+cash + evening + solo,3,0.06998896751037657
+medium (2–5 mi) + morning,2,0.0650698593915664
+cash + evening + short (<2 mi),3,0.06388489438572065
+group + morning,2,0.061912259210539
+cash + group + short (<2 mi),3,0.06115844518422726
+cash + medium (2–5 mi) + solo,3,0.05758748703313841
+evening + group + short (<2 mi),3,0.057165397308428394
+cash + morning + solo,3,0.05705954537707547
+card + group + medium (2–5 mi),3,0.05702486548361276
+card + evening + medium (2–5 mi) + solo,4,0.05636322913137411
+afternoon + medium (2–5 mi) + solo,3,0.05253814396999439
+afternoon + card + group,3,0.052156418016773044
+cash + morning + short (<2 mi),3,0.05182123396332943
+card + overnight + solo,3,0.05122887502297234
+afternoon + group + short (<2 mi),3,0.05121042301314895
+evening + long (5+ mi),2,0.050209566230317824
+afternoon + cash + short (<2 mi) + solo,4,0.04954455250128114
+afternoon + card + medium (2–5 mi),3,0.04916348554841062
+overnight + short (<2 mi),2,0.04893983730434588
+medium (2–5 mi) + morning + solo,3,0.048718083686289805
+card + medium (2–5 mi) + morning,3,0.04645071060419706
+group + long (5+ mi),2,0.04472066993316665
+cash + evening + short (<2 mi) + solo,4,0.042978684880777364
+card + group + morning,3,0.040587749232902995

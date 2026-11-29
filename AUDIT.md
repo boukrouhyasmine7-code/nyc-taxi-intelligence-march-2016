@@ -1,0 +1,36 @@
+# Submission and grading audit
+Instructor: Hugo Alatrista-Salas. Team leader: Maya Bourrey. Status evaluates available evidence; marks are awarded by the instructor.
+
+|Marking requirement or penalty|Status|Evidence|
+|---|---|---|
+|Real multidimensional data; instructor approval before analysis|PASS|Team confirmed approval. Verified Kaggle member, 1,914,669,757 bytes, 19-column header, SHA-256 in outputs/audit.json.|
+|Three to six members; elected leader|PASS|Four named members. Maya Bourrey confirmed by the team.|
+|2 points: notebook loads data, human explanation, shape/types/nulls/ranges|PASS|Full-file profile, observed category counts, dictionary and Markdown. 12,210,952 records; no parsed nulls in any field. Invalid values still exist.|
+|1 point: grouping|PASS|Full-population hourly sufficient statistics and Pandas GroupBy. Explicit denominators for mean fare, distance, duration and comparative volume. Weekly heatmap and charges panel.|
+|2 points: frequent patterns|PASS|Full weighted population of 12,139,599 baskets; 89 frequent sets and 12 positive singleton-to-singleton rules. Numerical support/confidence/lift reconciliation test.|
+|4 combined points: one temporal and one spatial query|PASS|Lab 7 Prophet trained on earlier days for each of seven daily origins. Weekly baseline, aligned hourly targets, MAE and RMSE. Lab 8 OPTICS on radians with Haversine distances, fixed reservoir, six sensitivity combinations.|
+|2 points: functioning dashboard, dataset and names|PASS|Live Dash server, real HTTP layout/callback checks and headless Edge test selecting Sunday and opening the map. HTML evidence and browser screenshot in outputs.|
+|1 point: public GitHub repository|NOT YET VERIFIED|Local repository prepared. Verify remote visibility and committed deliverables after publication.|
+|8 points: five-minute slides, participation, selected demo and Q&A|NOT YET VERIFIED|Six rendered slides; synchronized script with four 75-second slots; separate demo and backup. Exact duration, delivery and answers require the team.|
+|+1: external dataset|PASS|31 Central Park dates, one row/date, zero missing PRCP/TMAX/TMIN in the join. Daily scatterplots and correlations.|
+|−2 risk: modular code, GitHub and informative README|NOT YET VERIFIED|Modules, notebook functions, documentation and tests exist. Remote verification is recorded separately.|
+|−2 risk: function names, inputs, outputs, key comments, reasons for removing fields|PASS|Analytical and presentation functions have purpose/input/output docstrings, typed parameters where applicable, and explanatory comments or adjoining notebook text. Per-query eligibility preserves unrelated usable fields.|
+|−2 risk: broken dashboard or missing evidence|PASS|Monday/Sunday callback compared with saved group data; a real browser displayed the Sunday chart and geographic canvas.|
+|−2 per unexplained indicator|PASS|Notebook Markdown defines populations, denominators, units, rule probabilities, error metrics, cluster sensitivity, weather correlation and outlier diagnostic. Dictionary covers raw fields.|
+|−8 risk: member absent, unavailable or unable to answer|NOT YET VERIFIED|66 answered questions, four individual cross-topic mocks and a rotating demonstration script. Only attendance and unaided defense can verify readiness.|
+|Naming and format|PASS|Bourrey_notebook.ipynb, Bourrey_slides.pdf, outputs/Bourrey_dashboard.html. Leader confirmed.|
+|Clean execution and reproducibility|PASS|Fresh environment and kernel completed all three code cells. The final cell saved 55 outputs. All five regression tests passed, including April 1 forecast alignment. Independent runs reproduced identical SHA-256 hashes for the map sample, scores, rules and audit ledger.|
+|DVLC before final lab; single submission by leader|NOT YET VERIFIED|Leader handles submission. Deadline is expressed relative to the final lab; no calendar date supplied.|
+
+## Population reconciliation
+The full source has 12,210,952 records. Exactly 35 pickup wall times fall into the spring-forward gap, leaving 12,210,917 time-eligible pickups in 743 real hours. The single excess exact duplicate was retained. Among the time-eligible pickups, 12,139,791 supplied positive distances, 12,198,327 supplied positive elapsed durations with valid end times, and all 12,210,917 supplied a recorded base fare. Basket eligibility additionally requires a positive party size and a payment code. The local map window contains 12,027,095 eligible pickups; the density analysis samples 8,000. Counts overlap across queries.
+
+Raw recorded mileage has mean 6.13 miles, exact median 1.70 miles and maximum 19,072,628.8 miles. Restricting a diagnostic comparison to 0–100 miles yields a mean of 2.95 miles. This sensitivity explains why the raw mean should not guide estimates of a typical trip. The original data and pickup population are preserved.
+
+## Scientific checks
+- **Temporal leakage:** each fit uses timestamps strictly before midnight of the target day. Weather remains descriptive. The weekly comparison uses observed values from seven local calendar days earlier. Holdout consists of 168 hours with both forecasts. Prophet MAE/RMSE ≈ 2,671/3,526 and baseline ≈ 1,176/1,741 pickups/hour.
+- **Spatial interpretation:** the 250 m/20-point cut gives 8 groups with 6.175% noise. The largest has 7,118 sampled pickups, median coordinates approximately 40.7539°, −73.9831°. The next two have 111 near 40.7740°, −73.8730° and 109 near 40.6451°, −73.7819°. At 150 and 400 m the 20-point cut yields 31 and 3 clusters respectively. A large connected high-density region should not be described as one taxi stand.
+- **Weather:** daily maximum temperature versus pickups/hour r ≈ −0.23; precipitation versus pickup count r ≈ −0.21; precipitation versus mean minutes r ≈ −0.15. Nine days had measurable precipitation and 22 had none. One station, weekday composition and one month limit inference.
+- **Visual evidence:** six rendered PDF pages checked for text placement, chart visibility and labels. A real browser screenshot shows the Sunday selection and resulting plot. The HTML evidence contains interactive charts; callback-driven changes require the live app. Map background tiles require network access.
+
+

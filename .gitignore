@@ -1,0 +1,11 @@
+yellow_tripdata_*.csv
+march.download
+.packages/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.tmp/
+*.duckdb*
+duckdb_temp_storage*
+Final_project.pdf
+

@@ -1,0 +1,17 @@
+{
+  "raw": 12210952,
+  "exact_duplicate_excess_retained": 1,
+  "eligible_pickups": 12210917,
+  "spring_gap": 35,
+  "invalid_pickup_world_or_zero": 182001,
+  "invalid_dropoff_world_or_zero": 171160,
+  "eligible_local_map": 12027095,
+  "nonpositive_distance": 71126,
+  "negative_fare": 4581,
+  "nonpositive_duration": 12559,
+  "over_24h": 25,
+  "fare_over_500": 27,
+  "distance_over_100mi": 99,
+  "eligible_baskets": 12139599,
+  "sha256": "12d11b731b522001142af5def35e77429cb5f3d520d1b7ef1d46b810789f8a0b"
+}
