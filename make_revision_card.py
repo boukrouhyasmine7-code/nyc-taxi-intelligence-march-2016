@@ -44,9 +44,9 @@ def revision_card(destination: Path) -> None:
         ax.text(.2,y,label,bbox=dict(facecolor='#d8eeec',edgecolor='none',pad=4))
     ax.text(.2,.45,'The weekday selector changes the operations chart.')
     ax=axes[3,1];ax.set_title('March results to defend',loc='left',weight='bold')
-    ax.text(.1,5,'12,210,917 valid pickup times\n743 hourly observations\n168 held-out hours\nMAE: weekly naive 1,176; Prophet 2,671\n8,000 mapped pickups; 8 extracted clusters',va='top',linespacing=1.55,color='#173b49')
+    ax.text(.1,5,'12,210,917 valid pickup times\n743 hourly observations\n168 held-out hours\nMAE: weekly naive 1,176; Prophet 2,671\n8,000 mapped pickups; 31 groups at 150 m',va='top',linespacing=1.55,color='#173b49')
     fig.savefig(destination);plt.close(fig)
 
 
 if __name__=='__main__':
-    revision_card(Path('Revision_card.pdf'))
+    revision_card(Path('study/Revision_card.pdf'))

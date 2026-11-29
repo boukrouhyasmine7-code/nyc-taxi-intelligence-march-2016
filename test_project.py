@@ -54,6 +54,18 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(days.date.nunique(),31)
         self.assertFalse(days[['PRCP','TMAX','TMIN']].isna().any().any())
 
+    def test_spatial_decision(self):
+        """Verify that the retained reference and the local-map recommendation use identical sample rows."""
+        source=pd.read_csv(OUT/'map.csv')
+        cuts=pd.read_csv(OUT/'spatial_comparison.csv')
+        np.testing.assert_array_equal(cuts['250 m'],source.cluster)
+        np.testing.assert_allclose(cuts[['lat','lon']],source[['lat','lon']])
+        stats=pd.read_csv(OUT/'extractions.csv').set_index('extraction')
+        for key in ['150 m','250 m','400 m','Xi 0.03','Xi 0.05','Xi 0.10']:
+            self.assertEqual(cuts.loc[cuts[key]>=0,key].nunique(),stats.loc[key,'clusters'])
+            self.assertAlmostEqual((cuts[key]<0).mean(),stats.loc[key,'noise_share'])
+        self.assertLess(stats.loc['150 m','largest_share'],stats.loc['250 m','largest_share'])
+
     def test_callback(self):
         """Request real Dash layout and POST two weekdays; compare returned data to the operations table."""
         client=create_app().server.test_client()

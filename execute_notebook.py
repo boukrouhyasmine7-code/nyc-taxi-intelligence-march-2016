@@ -5,7 +5,7 @@ import nbformat
 from nbclient import NotebookClient
 from jupyter_client import KernelManager
 
-path=Path('Bourrey_notebook.ipynb')
+path=Path('submission/Boukrouh_notebook.ipynb')
 book=nbformat.read(path,as_version=4)
 manager=KernelManager(kernel_name='python3')
 manager.kernel_spec.argv[0]=sys.executable
@@ -16,4 +16,5 @@ try:
 finally:
     if manager.has_kernel:
         manager.shutdown_kernel(now=True)
+
 

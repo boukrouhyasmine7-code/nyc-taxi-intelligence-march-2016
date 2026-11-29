@@ -78,3 +78,5 @@ Allow eight minutes each. Another member selects a random figure and interrupts 
 - **Maxence:** Audit duplicate counting (11–12), explain signed charges (7, 10), build a weighted basket (22, 31), defend the baseline (37, 43), demonstrate latitude order (46), discuss confounding (57), and test the callback (63).
 - **Inès:** Verify file identity (5), trace a duration denominator (20), explain a high-confidence weak rule (30), sketch Prophet (38), distinguish reachability from geographic distance (50), interpret a map sensitivity result (53–55), and show the backup dashboard (60).
 
+
+**Additional spatial challenge.** Why not select Xi because it finds 36 groups? Group count alone hides 74.5% unassigned points. Compare coverage, scale, largest group and the map on identical sample rows. The 150 m extraction retains 77.2% and limits chaining relative to 250 m. A new sample size would require checking the density thresholds again.
