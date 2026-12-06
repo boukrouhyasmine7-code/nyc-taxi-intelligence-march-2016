@@ -1,7 +1,7 @@
 # NYC Taxi Intelligence
 **Urban mobility, demand forecasting and spatial hotspot discovery · March 2016**
 
-How many recorded yellow taxi pickups should a dispatcher expect by hour, and where do pickups concentrate? This Programming for Data Science project for Hugo Alatrista-Salas follows KDD from the original coordinate-based CSV to an interactive Python dashboard.
+How many recorded yellow taxi pickups should a dispatcher expect by hour, and where do pickups concentrate? 
 
 **Team:** Maya Bourrey , Yasmine Boukrouh, Maxence Milleker and Inès Garcia.
 
