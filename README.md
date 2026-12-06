@@ -3,10 +3,10 @@
 
 How many recorded yellow taxi pickups should a dispatcher expect by hour, and where do pickups concentrate? This Programming for Data Science project for Hugo Alatrista-Salas follows KDD from the original coordinate-based CSV to an interactive Python dashboard.
 
-**Team:** Maya Bourrey (leader), Yasmine Boukrouh, Maxence Milleker and Inès Garcia.
+**Team:** Maya Bourrey , Yasmine Boukrouh, Maxence Milleker and Inès Garcia.
 
 ## Submission
-Yasmine Boukrouh submits on behalf of the team. Maya Bourrey is the elected leader.
+
 - [Executed teaching notebook](submission/Boukrouh_notebook.ipynb), [12-slide PDF](submission/Boukrouh_slides.pdf), [HTML dashboard](submission/Boukrouh_dashboard.html).
 
 ## Results
