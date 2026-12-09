@@ -7,7 +7,7 @@ How many recorded yellow taxi pickups should a dispatcher expect by hour, and wh
 
 ## Submission
 
-- [Executed teaching notebook](submission/Boukrouh_notebook.ipynb), [12-slide PDF](submission/Boukrouh_slides.pdf), [HTML dashboard](submission/Boukrouh_dashboard.html).
+- [Executed teaching notebook](submission/Boukrouh_notebook.ipynb), [13-slide Midnight Dispatch PDF](submission/Boukrouh_slides.pdf), [HTML dashboard](submission/Boukrouh_dashboard.html).
 
 ## Results
 The March CSV contains 12,210,952 rows and 19 columns. Friday at 19:00 had the highest mean weekday/hour pickup count (27,259.5). Of eligible cash trips, 62.3% were under two miles; lift was 1.10. The weekly seasonal naive forecast beat Prophet on the seven next-day test origins (MAE 1,176 versus 2,671 trips/hour). The separately issued April 1 forecast uses all March observations and is unscored. The primary 150 m extraction finds 31 connected groups covering 77.2% of points. Xi 0.05 leaves 74.5% unassigned. At the historical 250 m comparison and 20 neighbors, OPTICS yielded eight clusters and 6.175% noise from the 8,000 sampled pickups. The largest connected region contained 7,118 pickups. The weak daily rain/volume correlation (−0.21) is descriptive. Full-precision findings, spatial sensitivity and population counts are in [outputs](outputs).
